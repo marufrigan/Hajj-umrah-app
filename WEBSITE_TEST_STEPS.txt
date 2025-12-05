@@ -1,0 +1,110 @@
+═══════════════════════════════════════════════════════
+  HOW TO TEST FROM WEBSITE - SIMPLE STEPS
+═══════════════════════════════════════════════════════
+
+STEP 1: OPEN THE HTML FILE
+───────────────────────────────────────────────────────
+✅ I just opened it for you in your browser!
+   If it didn't open, do this:
+   
+   Option A: Double-click "test_chatbot.html" file
+   Option B: Right-click → Open With → Chrome/Safari
+   Option C: Drag file into browser window
+
+
+STEP 2: CHECK THE STATUS
+───────────────────────────────────────────────────────
+Look at the top of the page:
+   🟢 Green = Connected (Good!)
+   🔴 Red = Disconnected (Server not running)
+
+If disconnected:
+   1. Open Terminal
+   2. Run: cd "/Users/maruffarhan/Desktop/untitled folder/backend_fastapi"
+   3. Run: python3 run.py
+   4. Wait for "Application startup complete"
+   5. Refresh the browser page
+
+
+STEP 3: TEST UMRah FEATURES
+───────────────────────────────────────────────────────
+Type these questions in the text box at the bottom:
+
+TEST 1 - Umrah Price (Bangla):
+   সেপ্টেম্বরে উমরাহ যেতে কত খরচ হবে বাংলাদেশ থেকে
+
+TEST 2 - Umrah Price (English):
+   i want to go for umrah in september from bangladesh how much will it cost
+
+TEST 3 - Umrah Guide:
+   উমরাহ কিভাবে করবো
+   OR
+   how to perform umrah
+
+TEST 4 - Ihram Guide:
+   ইহরাম কিভাবে পরবো
+   OR
+   how to wear ihram
+
+TEST 5 - Budget Calculator:
+   উমরাহর জন্য কত টাকা সঞ্চয় করতে হবে
+   OR
+   how much should i save for umrah
+
+
+STEP 4: CLICK SEND
+───────────────────────────────────────────────────────
+✅ Click the "Send" button OR press Enter
+✅ Wait 2-5 seconds for response
+✅ You should see detailed information appear
+
+
+WHAT YOU SHOULD SEE:
+───────────────────────────────────────────────────────
+For Umrah Price, you'll get:
+   ✈️ Flight prices (Economy & Business)
+   🏨 Hotel costs by category
+   🚕 Transportation breakdown
+   🏢 Agency comparison (4 different agencies)
+   💰 Total estimated cost
+   💡 Recommendations
+
+For Umrah Guide, you'll get:
+   📝 Step-by-step instructions
+   📹 Video links
+   📚 Hadith references
+
+
+TROUBLESHOOTING:
+───────────────────────────────────────────────────────
+❌ No response?
+   → Check if server is running (see Step 2)
+   → Press F12 to open browser console
+   → Look for red errors
+
+❌ Slow response?
+   → Wait 5-10 seconds (first request is slow)
+   → Check server terminal for errors
+
+❌ "Disconnected" status?
+   → Start the server (see Step 2)
+   → Refresh the page
+
+
+QUICK COMMANDS:
+───────────────────────────────────────────────────────
+To start server:
+   cd "/Users/maruffarhan/Desktop/untitled folder/backend_fastapi"
+   python3 run.py
+
+To check if server is running:
+   lsof -ti :8000
+
+To open HTML file:
+   open test_chatbot.html
+
+
+═══════════════════════════════════════════════════════
+  THAT'S IT! Start testing now! 🎉
+═══════════════════════════════════════════════════════
+

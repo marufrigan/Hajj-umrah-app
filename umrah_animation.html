@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Umrah Process Animation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 900px;
+            width: 100%;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        
+        .steps-container {
+            position: relative;
+            min-height: 500px;
+        }
+        
+        .step {
+            display: none;
+            animation: fadeInScale 0.6s ease-out;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .step.active {
+            display: block;
+        }
+        
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            font-size: 20px;
+            margin-right: 15px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 10px rgba(102, 126, 234, 0);
+            }
+        }
+        
+        .step-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .step-content {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.8;
+            margin-left: 55px;
+        }
+        
+        .step-icon {
+            font-size: 48px;
+            margin: 20px 0;
+            text-align: center;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .visual-demo {
+            background: #fff;
+            border: 2px dashed #667eea;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            text-align: center;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .kaaba {
+            width: 80px;
+            height: 80px;
+            background: #1a1a1a;
+            position: relative;
+            margin: 0 auto;
+            animation: rotate 20s linear infinite;
+        }
+        
+        .kaaba::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: #d4af37;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .person {
+            width: 30px;
+            height: 30px;
+            background: #667eea;
+            border-radius: 50%;
+            position: absolute;
+            animation: walkAround 8s linear infinite;
+        }
+        
+        @keyframes walkAround {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(150px, 0) rotate(90deg); }
+            50% { transform: translate(150px, 150px) rotate(180deg); }
+            75% { transform: translate(0, 150px) rotate(270deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -100% 0; }
+            100% { background-position: 100% 0; }
+        }
+        
+        .step-list {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .step-dot {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            color: #999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .step-dot.active {
+            background: #667eea;
+            color: white;
+            transform: scale(1.2);
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+        }
+        
+        .step-dot.completed {
+            background: #28a745;
+            color: white;
+        }
+        
+        .step-dot.completed::after {
+            content: '✓';
+            position: absolute;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🕋 Umrah Process - Animated Guide</h1>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 16.66%"></div>
+        </div>
+        
+        <div class="step-list">
+            <div class="step-dot active" data-step="0">1</div>
+            <div class="step-dot" data-step="1">2</div>
+            <div class="step-dot" data-step="2">3</div>
+            <div class="step-dot" data-step="3">4</div>
+            <div class="step-dot" data-step="4">5</div>
+            <div class="step-dot" data-step="5">6</div>
+        </div>
+        
+        <div class="steps-container">
+            <!-- Step 1: Ihram -->
+            <div class="step active" id="step0">
+                <div class="step-title">
+                    <span class="step-number">1</span>
+                    <span id="step0-title">Enter Ihram at Miqat</span>
+                </div>
+                <div class="step-content">
+                    <div class="step-icon" id="step0-icon">👔</div>
+                    <p id="step0-men"><strong>For Men:</strong> Wear two white unstitched cloths (Izar around waist, Rida over shoulders)</p>
+                    <p id="step0-women"><strong>For Women:</strong> Wear regular modest clothing with hijab</p>
+                    <p id="step0-important"><strong>Important:</strong> Make intention (Niyyah) before crossing Miqat point</p>
+                    <div class="visual-demo">
+                        <div style="display: flex; gap: 30px; justify-content: center; align-items: center;">
+                            <div style="text-align: center;">
+                                <div style="width: 80px; height: 120px; background: white; border: 3px solid #ddd; border-radius: 10px; margin: 0 auto 10px; position: relative;">
+                                    <div style="width: 100%; height: 40%; background: white; border-bottom: 2px solid #ddd; position: absolute; top: 0;"></div>
+                                    <div style="width: 100%; height: 60%; background: white; position: absolute; bottom: 0;"></div>
+                                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 24px;">👤</div>
+                                </div>
+                                <p style="font-size: 12px; color: #666;">Men: White Unstitched</p>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="width: 80px; height: 120px; background: white; border: 3px solid #ddd; border-radius: 10px; margin: 0 auto 10px; position: relative;">
+                                    <div style="width: 100%; height: 30%; background: #f0f0f0; border-bottom: 2px solid #ddd; position: absolute; top: 0;"></div>
+                                    <div style="width: 100%; height: 70%; background: white; position: absolute; bottom: 0;"></div>
+                                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 24px;">👤</div>
+                                </div>
+                                <p style="font-size: 12px; color: #666;">Women: Modest Clothing</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 2: Talbiyah -->
+            <div class="step" id="step1">
+                <div class="step-title">
+                    <span class="step-number">2</span>
+                    <span>Recite Talbiyah</span>
+                </div>
+                <div class="step-content">
+                    <div class="step-icon">🙏</div>
+                    <p><strong>Recite:</strong> "Labbaik Allahumma Labbaik, Labbaik la sharika laka labbaik..."</p>
+                    <p>Continue reciting Talbiyah throughout your journey to Makkah</p>
+                    <div class="visual-demo">
+                        <div style="font-size: 60px; animation: pulse 2s infinite;">🙏</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 3: Tawaf -->
+            <div class="step" id="step2">
+                <div class="step-title">
+                    <span class="step-number">3</span>
+                    <span>Perform Tawaf (7 Rounds)</span>
+                </div>
+                <div class="step-content">
+                    <div class="step-icon">🕋</div>
+                    <p><strong>Action:</strong> Circumambulate the Kaaba 7 times counter-clockwise</p>
+                    <p><strong>Start:</strong> From the Black Stone (Hajar al-Aswad)</p>
+                    <p><strong>Prayers:</strong> Recite supplications during each round</p>
+                    <div class="visual-demo">
+                        <div style="position: relative; width: 200px; height: 200px; margin: 0 auto;">
+                            <div class="kaaba"></div>
+                            <div class="person" style="top: 10px; left: 100px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 4: Sa'i -->
+            <div class="step" id="step3">
+                <div class="step-title">
+                    <span class="step-number">4</span>
+                    <span>Perform Sa'i (7 Times)</span>
+                </div>
+                <div class="step-content">
+                    <div class="step-icon">🏃</div>
+                    <p><strong>Action:</strong> Walk 7 times between Safa and Marwa hills</p>
+                    <p><strong>Start:</strong> From Safa, end at Marwa</p>
+                    <p><strong>Commemorates:</strong> Hagar's search for water</p>
+                    <div class="visual-demo">
+                        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                            <div style="font-size: 40px;">⛰️</div>
+                            <div style="font-size: 30px; animation: moveLeftRight 3s infinite;">🚶</div>
+                            <div style="font-size: 40px;">⛰️</div>
+                        </div>
+                        <p style="margin-top: 10px; font-size: 14px; color: #999;">Safa ← → Marwa (7 times)</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 5: Hair Cutting -->
+            <div class="step" id="step4">
+                <div class="step-title">
+                    <span class="step-number">5</span>
+                    <span>Shave or Trim Hair</span>
+                </div>
+                <div class="step-content">
+                    <div class="step-icon">✂️</div>
+                    <p><strong>For Men:</strong> Shave head completely (Halq) or trim hair (Taqsir)</p>
+                    <p><strong>For Women:</strong> Trim a small portion of hair</p>
+                    <p><strong>Result:</strong> You exit Ihram state</p>
+                    <div class="visual-demo">
+                        <div style="font-size: 60px; animation: fadeInOut 2s infinite;">✂️</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 6: Complete -->
+            <div class="step" id="step5">
+                <div class="step-title">
+                    <span class="step-number">6</span>
+                    <span>Umrah Complete! 🎉</span>
+                </div>
+                <div class="step-content">
+                    <div class="step-icon" style="font-size: 80px;">✅</div>
+                    <p style="font-size: 20px; text-align: center; color: #28a745; font-weight: bold;">
+                        Congratulations! Your Umrah is complete.
+                    </p>
+                    <p style="text-align: center; margin-top: 20px;">
+                        May Allah accept your Umrah and grant you peace and blessings.
+                    </p>
+                    <div class="visual-demo" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                        <div style="font-size: 60px; animation: celebrate 1s infinite;">🎉</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="btn" id="prevBtn" onclick="previousStep()" disabled>← Previous</button>
+            <button class="btn" id="nextBtn" onclick="nextStep()">Next →</button>
+            <button class="btn" onclick="autoPlay()" id="autoBtn">▶ Auto Play</button>
+        </div>
+    </div>
+    
+    <style>
+        @keyframes moveLeftRight {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(200px); }
+        }
+        
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        
+        @keyframes celebrate {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.2) rotate(-10deg); }
+            75% { transform: scale(1.2) rotate(10deg); }
+        }
+    </style>
+    
+    <script>
+        let currentStep = 0;
+        const totalSteps = 6;
+        let autoPlayInterval = null;
+        
+        function updateStep(step) {
+            // Hide all steps
+            for (let i = 0; i < totalSteps; i++) {
+                document.getElementById(`step${i}`).classList.remove('active');
+                const dot = document.querySelector(`.step-dot[data-step="${i}"]`);
+                dot.classList.remove('active');
+                if (i < step) {
+                    dot.classList.add('completed');
+                } else {
+                    dot.classList.remove('completed');
+                }
+            }
+            
+            // Show current step
+            document.getElementById(`step${step}`).classList.add('active');
+            document.querySelector(`.step-dot[data-step="${step}"]`).classList.add('active');
+            
+            // Update progress bar
+            const progress = ((step + 1) / totalSteps) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            
+            // Update buttons
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            prevBtn.disabled = step === 0;
+            nextBtn.disabled = step === totalSteps - 1;
+            
+            // Update button text based on language
+            const btnText = {
+                en: { prev: '← Previous', next: step === totalSteps - 1 ? 'Complete ✓' : 'Next →' },
+                bn: { prev: '← পূর্ববর্তী', next: step === totalSteps - 1 ? 'সম্পন্ন ✓' : 'পরবর্তী →' },
+                ar: { prev: '← السابق', next: step === totalSteps - 1 ? 'اكتمل ✓' : 'التالي →' },
+                ur: { prev: '← پچھلا', next: step === totalSteps - 1 ? 'مکمل ✓' : 'اگلا →' }
+            };
+            prevBtn.textContent = btnText[currentLanguage].prev;
+            nextBtn.textContent = btnText[currentLanguage].next;
+            
+            // Update auto play button
+            const autoBtn = document.getElementById('autoBtn');
+            const autoText = {
+                en: { play: '▶ Auto Play', pause: '⏸ Pause' },
+                bn: { play: '▶ স্বয়ংক্রিয়', pause: '⏸ বিরতি' },
+                ar: { play: '▶ تشغيل تلقائي', pause: '⏸ إيقاف' },
+                ur: { play: '▶ خودکار چلائیں', pause: '⏸ روکیں' }
+            };
+            if (!autoPlayInterval) {
+                autoBtn.textContent = autoText[currentLanguage].play;
+            }
+        }
+        
+        function nextStep() {
+            if (currentStep < totalSteps - 1) {
+                currentStep++;
+                updateStep(currentStep);
+            }
+        }
+        
+        function previousStep() {
+            if (currentStep > 0) {
+                currentStep--;
+                updateStep(currentStep);
+            }
+        }
+        
+        function autoPlay() {
+            const btn = document.getElementById('autoBtn');
+            const autoText = {
+                en: { play: '▶ Auto Play', pause: '⏸ Pause' },
+                bn: { play: '▶ স্বয়ংক্রিয়', pause: '⏸ বিরতি' },
+                ar: { play: '▶ تشغيل تلقائي', pause: '⏸ إيقاف' },
+                ur: { play: '▶ خودکار چلائیں', pause: '⏸ روکیں' }
+            };
+            
+            if (autoPlayInterval) {
+                clearInterval(autoPlayInterval);
+                autoPlayInterval = null;
+                btn.textContent = autoText[currentLanguage].play;
+                btn.style.background = '#667eea';
+            } else {
+                autoPlayInterval = setInterval(() => {
+                    if (currentStep < totalSteps - 1) {
+                        nextStep();
+                    } else {
+                        autoPlay();
+                    }
+                }, 5000);
+                btn.textContent = autoText[currentLanguage].pause;
+                btn.style.background = '#dc3545';
+            }
+        }
+        
+        // Initialize language on load
+        updateStepContent();
+        
+        // Click on step dots
+        document.querySelectorAll('.step-dot').forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentStep = index;
+                updateStep(currentStep);
+                if (autoPlayInterval) {
+                    autoPlay();
+                }
+            });
+        });
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextStep();
+            if (e.key === 'ArrowLeft') previousStep();
+            if (e.key === ' ') {
+                e.preventDefault();
+                autoPlay();
+            }
+        });
+    </script>
+</body>
+</html>
+

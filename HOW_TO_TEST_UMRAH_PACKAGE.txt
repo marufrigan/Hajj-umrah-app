@@ -1,0 +1,127 @@
+═══════════════════════════════════════════════════════════════
+  HOW TO TEST UMRAH PACKAGE SEARCH - SIMPLE GUIDE
+═══════════════════════════════════════════════════════════════
+
+✅ STEP 1: Open Chatbot
+   → Open: test_chatbot.html in your browser
+   → Make sure server is running on port 8000
+
+✅ STEP 2: Type Your Query
+
+   Try these examples:
+
+   📝 English:
+   • "I want to perform umrah in september"
+   • "I want to perform umrah in december from bangladesh"
+   • "umrah package price for september month"
+   • "umrah cost in january from bangladesh"
+
+   📝 Bangla:
+   • "আমি সেপ্টেম্বর মাসে উমরাহ করতে চাই"
+   • "ডিসেম্বর মাসে উমরাহ করার দাম কত"
+   • "বাংলাদেশ থেকে সেপ্টেম্বর মাসে উমরাহ"
+
+   📝 Banglish:
+   • "september e umrah korbo"
+   • "umrah price september month"
+
+✅ STEP 3: What You'll Get
+
+   The chatbot will show you:
+
+   ✈️ FLIGHT DETAILS:
+      • Route (e.g., Bangladesh to Jeddah)
+      • Economy & Business prices
+      • Round trip cost
+      • Flight duration
+
+   🏨 HOTEL INFORMATION:
+      • Category (3/4/5 star)
+      • Distance from Haram
+      • Price per night
+      • Total for your stay
+
+   🚕 TRANSPORTATION:
+      • Local taxi costs
+      • Makkah to Madinah train/bus
+      • Airport transfers
+      • Total transportation
+
+   🕌 VISITING SITES:
+      • Makkah sites (free & paid)
+      • Madinah sites
+      • Entry fees
+
+   🏢 AGENCY COMPARISON:
+      • Multiple agency prices
+      • What's included
+      • Ratings
+
+   💰 TOTAL COST:
+      • Complete breakdown
+      • Recommendations
+
+═══════════════════════════════════════════════════════════════
+
+📋 EXAMPLE QUERIES TO TRY:
+
+1. Basic:
+   "I want to perform umrah in september"
+
+2. With Country:
+   "I want to perform umrah in december from bangladesh"
+
+3. With Duration:
+   "umrah package for 10 days in september"
+
+4. With Hotel:
+   "5 star hotel umrah package in september"
+
+5. Complete:
+   "I want to perform umrah in september from bangladesh for 7 days with 4 star hotel"
+
+═══════════════════════════════════════════════════════════════
+
+🎯 WHAT GETS EXTRACTED AUTOMATICALLY:
+
+✅ Month (september, december, january, etc.)
+✅ Country (bangladesh, india, pakistan)
+✅ Duration (default: 7 days)
+✅ Hotel Category (default: 4 star)
+
+═══════════════════════════════════════════════════════════════
+
+📅 TEST DIFFERENT MONTHS:
+
+Try: september, october, november, december, january, 
+     february, ramadan, hajj
+
+Note: Peak seasons (Ramadan, Hajj, July-August) show higher prices!
+
+═══════════════════════════════════════════════════════════════
+
+🌍 TEST DIFFERENT COUNTRIES:
+
+Try: "from bangladesh", "from india", "from pakistan"
+
+Each country has different flight prices!
+
+═══════════════════════════════════════════════════════════════
+
+💡 TIPS:
+
+1. Be specific - Include month and country for best results
+2. Try different months - See how prices change
+3. Compare - Ask for different hotel categories
+4. Check duration - Try 7, 10, or 14 days
+
+═══════════════════════════════════════════════════════════════
+
+🚀 READY TO TEST?
+
+1. Open: test_chatbot.html
+2. Type: "I want to perform umrah in september"
+3. See the complete package details!
+
+═══════════════════════════════════════════════════════════════
+

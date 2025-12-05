@@ -1,0 +1,45 @@
+═══════════════════════════════════════════════════════
+  HOW TO OPEN THE CHATBOT - DON'T USE GOOGLE!
+═══════════════════════════════════════════════════════
+
+METHOD 1: FINDER (EASIEST)
+───────────────────────────────────────────────────────
+1. Open Finder
+2. Go to: Desktop → untitled folder
+3. Find: test_chatbot.html
+4. Double-click it
+   → Opens in your browser automatically!
+
+
+METHOD 2: TERMINAL
+───────────────────────────────────────────────────────
+Open Terminal and type:
+open "/Users/maruffarhan/Desktop/untitled folder/test_chatbot.html"
+
+
+METHOD 3: DRAG & DROP
+───────────────────────────────────────────────────────
+1. Open your browser (Chrome/Safari)
+2. Open Finder
+3. Go to: Desktop → untitled folder
+4. Drag test_chatbot.html into browser window
+
+
+═══════════════════════════════════════════════════════
+  IMPORTANT: Make sure server is running first!
+═══════════════════════════════════════════════════════
+
+Before opening test_chatbot.html:
+
+1. Open Terminal
+2. Run:
+   cd "/Users/maruffarhan/Desktop/untitled folder/backend_fastapi"
+   source venv/bin/activate
+   python3 run.py
+
+3. Wait for: "Application startup complete"
+
+4. THEN open test_chatbot.html
+
+═══════════════════════════════════════════════════════
+

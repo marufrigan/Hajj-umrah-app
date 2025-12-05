@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hajj/Umrah Assistant - Admin Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Hajj/Umrah Assistant - Admin Portal</h1>
+            <div id="userInfo"></div>
+            <button id="logoutBtn" style="display: none;">Logout</button>
+        </header>
+
+        <div id="loginSection">
+            <div class="login-card">
+                <h2>Agency Login</h2>
+                <form id="loginForm">
+                    <input type="email" id="email" placeholder="Email" required>
+                    <input type="password" id="password" placeholder="Password" required>
+                    <button type="submit">Login</button>
+                </form>
+                <p>Don't have an account? <a href="#" id="registerLink">Register</a></p>
+            </div>
+
+            <div class="login-card" id="registerCard" style="display: none;">
+                <h2>Agency Registration</h2>
+                <form id="registerForm">
+                    <input type="text" id="regName" placeholder="Agency Name" required>
+                    <input type="text" id="regContact" placeholder="Contact Person" required>
+                    <input type="text" id="regPhone" placeholder="Phone" required>
+                    <input type="email" id="regEmail" placeholder="Email" required>
+                    <input type="password" id="regPassword" placeholder="Password" required>
+                    <button type="submit">Register</button>
+                </form>
+                <p>Already have an account? <a href="#" id="loginLink">Login</a></p>
+            </div>
+        </div>
+
+        <div id="dashboardSection" style="display: none;">
+            <nav class="tabs">
+                <button class="tab-btn active" data-tab="tents">Tents</button>
+                <button class="tab-btn" data-tab="hotels">Hotels</button>
+                <button class="tab-btn" data-tab="pilgrims">Pilgrims</button>
+            </nav>
+
+            <div id="tentsTab" class="tab-content active">
+                <h2>Manage Tents</h2>
+                <form id="tentForm">
+                    <input type="text" id="tentBlock" placeholder="Block" required>
+                    <input type="text" id="tentNumber" placeholder="Tent Number" required>
+                    <input type="number" id="tentLat" placeholder="GPS Latitude" step="any" required>
+                    <input type="number" id="tentLng" placeholder="GPS Longitude" step="any" required>
+                    <button type="submit">Upload Tent</button>
+                </form>
+                <div id="tentsList"></div>
+            </div>
+
+            <div id="hotelsTab" class="tab-content">
+                <h2>Manage Hotels</h2>
+                <form id="hotelForm">
+                    <input type="text" id="hotelName" placeholder="Hotel Name" required>
+                    <input type="number" id="hotelLat" placeholder="GPS Latitude" step="any" required>
+                    <input type="number" id="hotelLng" placeholder="GPS Longitude" step="any" required>
+                    <input type="number" id="hotelFloor" placeholder="Floor (optional)">
+                    <input type="text" id="hotelRoom" placeholder="Room (optional)">
+                    <button type="submit">Upload Hotel</button>
+                </form>
+                <div id="hotelsList"></div>
+            </div>
+
+            <div id="pilgrimsTab" class="tab-content">
+                <h2>Pilgrims</h2>
+                <div id="pilgrimsList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+

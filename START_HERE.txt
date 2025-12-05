@@ -1,0 +1,42 @@
+═══════════════════════════════════════════════════════
+  WHAT TO DO NOW - EXACT STEPS
+═══════════════════════════════════════════════════════
+
+STEP 1: OPEN TERMINAL
+───────────────────────────────────────────────────────
+Press: Cmd + Space
+Type: Terminal
+Press: Enter
+
+
+STEP 2: INSTALL PACKAGES (Copy & Paste)
+───────────────────────────────────────────────────────
+cd "/Users/maruffarhan/Desktop/untitled folder/backend_fastapi"
+source venv/bin/activate
+pip install fastapi uvicorn httpx beautifulsoup4 sqlalchemy pydantic 'python-jose[cryptography]' bcrypt passlib python-dotenv apscheduler langdetect python-multipart
+
+
+STEP 3: START SERVER (Copy & Paste)
+───────────────────────────────────────────────────────
+python3 run.py
+
+Wait for: "Application startup complete"
+Keep this window open!
+
+
+STEP 4: OPEN CHATBOT
+───────────────────────────────────────────────────────
+1. Go to: "/Users/maruffarhan/Desktop/untitled folder"
+2. Find: test_chatbot.html
+3. Double-click it (opens in browser)
+
+
+STEP 5: TEST
+───────────────────────────────────────────────────────
+Type: umrah kivabe korbo
+Click: Send
+
+You should see Umrah guide in Bangla!
+
+═══════════════════════════════════════════════════════
+
